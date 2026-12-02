@@ -1,6 +1,7 @@
 import './style.css';
 import { inject, track } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
+import { initGa4 } from './ga4';
 import { detectXR } from './xr/support';
 import type { Game } from './game/game';
 import type { Phase } from './core/machine';
@@ -8,6 +9,7 @@ import type { Phase } from './core/machine';
 // Production polish: privacy-friendly analytics + Core Web Vitals. Both no-op in dev.
 inject();
 injectSpeedInsights();
+initGa4();
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 const landing = $('landing');

@@ -1,10 +1,12 @@
 import './hub.css';
 import { inject, track } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
+import { initGa4 } from '../ga4';
 
 // Privacy-friendly analytics + Core Web Vitals (no-ops in dev and until enabled in Vercel).
 inject();
 injectSpeedInsights();
+initGa4();
 
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());
